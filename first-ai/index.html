@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>第一次用 AI 該怎麼選？ | 什麼都記</title>
+<link rel="canonical" href="https://whatever-notes.github.io/first-ai/">
 <meta name="description" content="ChatGPT、Claude、Gemini、Muse 有什麼不同，新手先用哪一個。">
 <style>
   :root { --page:#f3f5fc; --ink:#1b2a6b; --soft:#535f95; --line:#c3cae6; --card:#fff; --field:#ffcf33; --red:#d9331f; }
@@ -18,6 +19,7 @@
   p { margin:0 0 14px; } a { color:inherit; text-underline-offset:4px; }
   .meta, .small { color:var(--soft); font-size:.95rem; }
   .meta { margin-bottom:26px; }
+  [hidden] { display:none !important; } .views { display:block; }
   .pick { margin:22px 0; padding:22px 20px; background:var(--field); color:#1b2a6b; border-radius:4px; }
   .pick h2 { margin:0 0 4px; } .pick fieldset { border:0; margin:0; padding:0; } .pick legend { padding:0; margin-bottom:12px; }
   .opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -47,7 +49,7 @@
 <main>
   <a class="home" href="../">什麼都記</a>
   <h1>第一次用 AI 該怎麼選？</h1>
-  <p class="meta">ChatGPT、Claude、Gemini、Muse 有什麼不同。價格與功能查證於 <time datetime="2026-12-25">2026 年 12 月 25 日</time>，之後可能會變。</p>
+  <p class="meta">ChatGPT、Claude、Gemini、Muse 有什麼不同。價格與功能查證於 <time datetime="2026-12-25">2026 年 12 月 25 日</time>，之後可能會變。<span class="views" data-views="/first-ai/" hidden></span></p>
 
   <p>四個都能免費開始，也都能用中文。所以第一次選，不用想太久：先看你最想拿它做什麼，免費用一個星期，不順手再換。</p>
   <p>最大的差別是：<b>ChatGPT、Claude、Gemini 主要是陪你問答和做東西，Muse 主要是替你跑腿。</b></p>
@@ -149,5 +151,6 @@ document.querySelectorAll('.ask button').forEach(b => b.addEventListener('click'
   setTimeout(() => b.textContent = '複製', 1600);
 }));
 </script>
+<script src="../views.js"></script>
 </body>
 </html>
