@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>什麼都記 | Whatever Notes</title>
+<meta name="description" content="AI、機器人、無人機、旅行，好奇什麼就記什麼。">
+<style>
+  :root { --page:#f3f5fc; --ink:#1b2a6b; --soft:#535f95; --line:#c3cae6; --field:#ffcf33; --ball:#d9331f; --mark:#1b2a6b; }
+  @media (prefers-color-scheme: dark) { :root { --page:#121a42; --ink:#edf0ff; --soft:#aeb8e6; --line:#36427e; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:17px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; }
+  .field { position:relative; height:min(74vh,600px); min-height:440px; background:var(--field); color:var(--mark); overflow:hidden; }
+  .field canvas { position:absolute; inset:0; width:100%; height:100%; cursor:crosshair; }
+  .intro { position:relative; pointer-events:none; max-width:1080px; margin:0 auto; padding:28px 24px; }
+  h1 { font-size:clamp(3.6rem,13vw,9rem); font-weight:900; line-height:1; letter-spacing:-.04em; margin:0 0 16px -.04em; }
+  .intro p { margin:0; font-size:1.15rem; font-weight:500; max-width:24em; }
+  #said { margin-top:6px; font-size:1rem; font-weight:400; }
+  .field button { position:absolute; right:24px; top:28px; font:inherit; font-weight:700; padding:8px 18px; border:2px solid var(--mark); border-radius:99px; background:var(--field); color:var(--mark); cursor:pointer; }
+  .field button:hover { background:var(--mark); color:var(--field); }
+  :focus-visible { outline:3px solid var(--ball); outline-offset:3px; }
+  main { max-width:1080px; margin:0 auto; padding:56px 24px 40px; }
+  h2 { font-size:1.5rem; font-weight:900; margin:0 0 12px; }
+  ul { list-style:none; margin:0 0 56px; padding:0; }
+  li { border-top:1px solid var(--line); }
+  .row { display:grid; grid-template-columns:200px 1fr auto; gap:28px; align-items:center; padding:20px 0; color:inherit; text-decoration:none; }
+  .row canvas { display:block; width:200px; height:112px; background:var(--field); border-radius:4px; }
+  .row h3 { margin:0; font-size:1.3rem; line-height:1.4; font-weight:700; }
+  .row p { margin:4px 0 0; color:var(--soft); }
+  .row time { color:var(--soft); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  a.row:hover h3 { text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:5px; }
+  .draft canvas { opacity:.55; }
+  .topics { display:flex; flex-wrap:wrap; gap:8px 24px; margin:0 0 44px; }
+  .topics button { font:inherit; font-weight:700; padding:4px 0; border:0; border-bottom:4px solid transparent; background:none; color:var(--soft); cursor:pointer; }
+  .topics button:hover { color:var(--ink); }
+  .topics button[aria-pressed=true] { color:var(--ink); border-color:var(--field); }
+  .none { border-top:1px solid var(--line); margin:0 0 56px; padding:20px 0; color:var(--soft); }
+  [hidden] { display:none !important; }
+  .about { max-width:36em; }
+  .about p { margin:0; }
+  @media (max-width:640px) {
+    .intro { padding:20px 18px; } .field button { right:18px; top:24px; }
+    main { padding:40px 18px 32px; }
+    .row { grid-template-columns:104px 1fr; gap:4px 16px; } .row canvas { width:104px; height:78px; grid-row:1/3; }
+    .row h3 { font-size:1.1rem; } .row p { font-size:.95rem; line-height:1.6; } .row time { font-size:.9rem; }
+    .row > div { align-self:end; }
+  }
+</style>
+</head>
+<body>
+<header class="field">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1>什麼都記</h1>
+    <p>AI、機器人、無人機、旅行，好奇什麼就記什麼。</p>
+    <p id="said" aria-live="polite">點一下黃色的地方，球就往那裡丟。</p>
+  </div>
+  <button id="throw">丟一顆</button>
+</header>
+<main>
+  <div class="topics" role="group" aria-label="依主題篩選">
+    <button data-pick="all" aria-pressed="true">全部</button>
+    <button data-pick="bot" aria-pressed="false">機器人與無人機</button>
+    <button data-pick="ai" aria-pressed="false">AI</button>
+    <button data-pick="trip" aria-pressed="false">旅遊</button>
+  </div>
+  <h2>寫好的</h2>
+  <ul>
+    <li data-topic="bot"><a class="row" href="projectile/"><canvas data-sim="ball"></canvas>
+      <div><h3>丟得最遠的角度，真的是 45 度嗎？</h3><p>加上空氣阻力，答案就變了。</p></div><time datetime="2026-12-25">2026/12/25</time></a></li>
+  </ul>
+  <p class="none" hidden>這個主題還沒有文章。</p>
+  <h2>還在做的</h2>
+  <ul>
+    <li data-topic="bot"><div class="row draft"><canvas data-sim="hover"></canvas><div><h3>無人機為什麼能停在空中不動？</h3><p>自己調 PID，看它穩住或失控。</p></div></div></li>
+    <li data-topic="bot"><div class="row draft"><canvas data-sim="arm"></canvas><div><h3>機械手臂怎麼知道要彎幾度？</h3><p>拖動目標，手臂會自己跟上。</p></div></div></li>
+    <li data-topic="ai"><div class="row draft"><canvas data-sim="maze"></canvas><div><h3>AI 怎麼自己學會走迷宮？</h3><p>從亂走開始，慢慢找到出口。</p></div></div></li>
+    <li data-topic="trip"><div class="row draft"><canvas data-sim="route"></canvas><div><h3>一天排幾個景點才不會太累？</h3><p>換個順序，走的路可能差很多。</p></div></div></li>
+  </ul>
+  <p class="none" hidden>這個主題還沒有文章。</p>
+  <section class="about"><h2>關於這裡</h2>
+    <p>我把當下有興趣的事整理成文章，有些會附上可以玩的模擬。更新時間不固定，寫好了就放上來。</p></section>
+</main>
+<script>
+const INK = '#1b2a6b', RED = '#d9331f', TAU = Math.PI * 2;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(c) {
+  const d = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+  c.width = w * d; c.height = h * d;
+  const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
+  return [g, w, h];
+}
+const dot = (g, x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+
+// 主視覺：畫面寬度代表 110 公尺，球受重力和空氣阻力影響
+const field = document.getElementById('field'), said = document.getElementById('said');
+let shots = [], aim = null, raf = 0;
+const X0 = 5;
+function flight(a, v) {
+  let x = X0, y = 0, vx = v * Math.cos(a), vy = v * Math.sin(a); const p = [[x, y]], dt = 1 / 120;
+  do { const s = Math.hypot(vx, vy); vx -= .006 * s * vx * dt; vy -= (9.81 + .006 * s * vy) * dt; x += vx * dt; y += vy * dt; p.push([x, Math.max(0, y)]); } while (y > 0);
+  return p;
+}
+function paint(now = performance.now()) {
+  const [g, w, h] = fit(field), s = w / 110, base = h - 34;
+  const X = x => x * s, Y = y => base - y * s;
+  g.strokeStyle = INK; g.lineWidth = 2;
+  g.beginPath(); g.moveTo(0, base); g.lineTo(w, base); g.stroke();
+  g.fillStyle = INK; g.font = '13px system-ui,sans-serif'; g.textAlign = 'center';
+  for (let m = 20; m <= 100; m += 20) { g.fillRect(X(X0 + m) - 1, base, 2, 7); g.fillText(m + ' m', X(X0 + m), base + 23); }
+  let busy = false;
+  shots.forEach((q, i) => {
+    const n = Math.min(q.p.length, Math.max(1, Math.floor((now - q.t) / 1000 * 120 * 1.6)));
+    const last = i === shots.length - 1;
+    g.globalAlpha = last ? 1 : .35; g.lineWidth = last ? 3 : 2; g.strokeStyle = last ? RED : INK;
+    g.beginPath(); for (let k = 0; k < n; k += 2) g.lineTo(X(q.p[k][0]), Y(q.p[k][1])); g.lineTo(X(q.p[n - 1][0]), Y(q.p[n - 1][1])); g.stroke();
+    dot(g, X(q.p[n - 1][0]), Y(q.p[n - 1][1]) - 6, last ? 9 : 5, last ? RED : INK);
+    g.globalAlpha = 1;
+    if (n < q.p.length) busy = true;
+    else if (!q.done) { q.done = true; if (!q.quiet) said.textContent = `飛了 ${(q.p[n - 1][0] - X0).toFixed(1)} 公尺。`; }
+  });
+  dot(g, X(X0), base - 9, 9, INK);
+  if (aim) { g.setLineDash([3, 7]); g.lineWidth = 2; g.strokeStyle = INK; g.beginPath(); g.moveTo(X(X0), base - 9); g.lineTo(aim[0], aim[1]); g.stroke(); g.setLineDash([]); }
+  return busy;
+}
+function loop(now) { raf = paint(now) ? requestAnimationFrame(loop) : 0; }
+function go() { if (!raf) raf = requestAnimationFrame(loop); }
+function shoot(a, v, old) { shots.push({ p: flight(a, v), t: old || calm ? -1e6 : performance.now(), quiet: old }); if (shots.length > 9) shots.shift(); go(); }
+const spot = e => { const r = field.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+field.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { aim = spot(e); go(); } });
+field.addEventListener('pointerleave', () => { aim = null; go(); });
+field.addEventListener('click', e => {
+  const [x, y] = spot(e), w = field.clientWidth, dx = x - X0 * w / 110, dy = field.clientHeight - 43 - y;
+  const a = Math.min(1.5, Math.max(.08, Math.atan2(dy, Math.max(1, dx))));
+  shoot(a, 12 + 28 * Math.min(1, Math.hypot(dx, dy) / Math.max(320, w * .6)));
+});
+document.getElementById('throw').addEventListener('click', () => shoot((25 + Math.random() * 45) * Math.PI / 180, 24 + Math.random() * 16));
+shoot(.5, 27, true); shoot(.95, 25, true); shoot(.72, 39, true);
+
+// 每篇文章的小圖：滑鼠移上去就會動
+const sims = {
+  ball(g, w, h, t) { const p = flight(.75, 38), k = Math.floor((t * .35 % 1) * (p.length - 1)) || p.length - 1, s = w / 112, b = h - 14;
+    g.beginPath(); p.forEach(q => g.lineTo(q[0] * s, b - q[1] * s)); g.stroke(); g.fillRect(0, b, w, 2); dot(g, p[k][0] * s, b - p[k][1] * s, 5, RED); },
+  hover(g, w, h, t) { const k = Math.min(w, h) / 112, m = h * .45, y = t ? m + h * .3 * Math.exp(-(t % 5) * .9) * Math.cos((t % 5) * 5) : m;
+    g.setLineDash([4, 6]); g.beginPath(); g.moveTo(0, m); g.lineTo(w, m); g.stroke(); g.setLineDash([]);
+    g.save(); g.translate(w / 2, y); g.scale(k, k); g.lineWidth = 4; g.beginPath(); g.moveTo(-32, 0); g.lineTo(32, 0); g.moveTo(-32, 0); g.lineTo(-32, -9); g.moveTo(32, 0); g.lineTo(32, -9); g.stroke();
+    g.lineWidth = 3; const r = t ? 8 + 10 * Math.abs(Math.cos(t * 23)) : 18; g.beginPath(); g.moveTo(-32 - r, -10); g.lineTo(-32 + r, -10); g.moveTo(32 - r, -10); g.lineTo(32 + r, -10); g.stroke(); g.restore(); dot(g, w / 2, y, 9 * k, RED); },
+  arm(g, w, h, t) { const L = h * .44, bx = w * .34, by = h - 12, x = bx + L * (1.2 + .4 * Math.cos(t * 1.6)), y = by - L * (.95 + .45 * Math.sin(t * 1.6)), dx = x - bx, dy = by - y, D = Math.min(2 * L - .1, Math.hypot(dx, dy)), a = Math.atan2(dy, dx) + Math.acos(D / 2 / L), ex = bx + L * Math.cos(a), ey = by - L * Math.sin(a);
+    g.fillRect(0, by, w, 2); g.lineWidth = 6; g.lineJoin = 'round'; g.beginPath(); g.moveTo(bx, by); g.lineTo(ex, ey); g.lineTo(x, y); g.stroke(); dot(g, bx, by, 7, INK); dot(g, ex, ey, 6, INK); dot(g, x, y, 7, RED); },
+  maze(g, w, h, t) { const M = ['#########', '#...#...#', '#.#.#.#.#', '#.#...#.#', '#########'], P = [[1, 3], [1, 2], [1, 1], [2, 1], [3, 1], [3, 2], [3, 3], [4, 3], [5, 3], [5, 2], [5, 1], [6, 1], [7, 1], [7, 2], [7, 3]], c = Math.min(w / 9, h / 5) * .92, ox = (w - 9 * c) / 2, oy = (h - 5 * c) / 2;
+    M.forEach((q, j) => [...q].forEach((v, i) => { if (v === '#') g.fillRect(ox + i * c, oy + j * c, c + .5, c + .5); }));
+    const at = p => [ox + (p[0] + .5) * c, oy + (p[1] + .5) * c], u = t ? t * 4 % 16 : 9, n = Math.min(14, Math.floor(u)), e = P[Math.min(14, n + 1)], f = Math.min(1, u - n), q = [P[n][0] + (e[0] - P[n][0]) * f, P[n][1] + (e[1] - P[n][1]) * f];
+    g.strokeStyle = RED; g.lineWidth = 3; g.beginPath(); P.slice(0, n + 1).forEach(p => g.lineTo(...at(p))); g.lineTo(...at(q)); g.stroke(); dot(g, ...at(q), c * .28, RED); },
+  route(g, w, h, t) { const P = [[.1, .72], [.27, .28], [.45, .62], [.62, .22], [.76, .7], [.91, .36]].map(p => [p[0] * w, p[1] * h]), u = t ? t * 1.2 % 5 : 2.5, i = Math.floor(u), f = u - i;
+    g.setLineDash([3, 6]); g.beginPath(); P.forEach(p => g.lineTo(...p)); g.stroke(); g.setLineDash([]); P.forEach(p => dot(g, ...p, 5, INK));
+    dot(g, P[i][0] + (P[i + 1][0] - P[i][0]) * f, P[i][1] + (P[i + 1][1] - P[i][1]) * f, 7, RED); }
+};
+const thumbs = [...document.querySelectorAll('[data-sim]')].map(c => {
+  let t = 0, id = 0, prev;
+  const show = () => { const [g, w, h] = fit(c); g.strokeStyle = g.fillStyle = INK; g.lineWidth = 2; sims[c.dataset.sim](g, w, h, t); };
+  const run = n => { t += Math.max(0, Math.min(.05, (n - prev) / 1000)); prev = n; show(); id = requestAnimationFrame(run); };
+  const row = c.closest('.row'), start = () => { if (!calm && !id) { prev = performance.now(); id = requestAnimationFrame(run); } }, stop = () => { cancelAnimationFrame(id); id = 0; };
+  row.addEventListener('pointerenter', start); row.addEventListener('pointerleave', stop);
+  row.addEventListener('focus', start); row.addEventListener('blur', stop);
+  show(); return show;
+});
+document.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-pick]').forEach(o => o.setAttribute('aria-pressed', o === b));
+  document.querySelectorAll('main ul').forEach(u => {
+    let n = 0;
+    [...u.children].forEach(li => { li.hidden = b.dataset.pick !== 'all' && li.dataset.topic !== b.dataset.pick; if (!li.hidden) n++; });
+    u.hidden = !n; u.nextElementSibling.hidden = n > 0;
+  });
+  thumbs.forEach(f => f());
+}));
+addEventListener('resize', () => { go(); thumbs.forEach(f => f()); });
+</script>
+</body>
+</html>
