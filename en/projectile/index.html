@@ -17,7 +17,7 @@
   body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.8 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
   main { max-width:760px; margin:0 auto; padding:40px 16px 64px; }
   [hidden] { display:none !important; } .views { margin:-8px 0 16px; color:var(--soft); font-size:.95rem; }
-  .top { display:flex; justify-content:space-between; align-items:flex-start; } .lang { color:var(--soft); text-underline-offset:4px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; } .lang { color:var(--soft); display:flex; gap:8px; line-height:1.75; } .lang a { color:inherit; padding:0 4px; margin:0 -4px; text-underline-offset:4px; } .lang b { font-weight:900; }
   .home { display:inline-block; margin-bottom:28px; padding:2px 12px; background:#ffcf33; color:#1b2a6b; font-weight:900; text-decoration:none; }
   h1 { font-size:1.8rem; line-height:1.35; margin:0 0 16px; }
   h2 { font-size:1.2rem; margin:36px 0 8px; }
@@ -41,7 +41,7 @@
 </head>
 <body>
 <main>
-  <div class="top"><a class="home" href="../">Whatever Notes</a><a class="lang" data-lang="zh" lang="zh-Hant" href="../../projectile/">中文</a></div>
+  <div class="top"><a class="home" href="../">Whatever Notes</a><nav class="lang" aria-label="Language"><b aria-current="true">En</b><span aria-hidden="true">/</span><a data-lang="zh" lang="zh-Hant" href="../../projectile/" aria-label="中文">中</a></nav></div>
   <h1>Is 45 degrees really the best angle to throw?</h1>
   <p class="views" data-views="/projectile" hidden></p>
   <p>Textbooks say a ball thrown from the ground goes farthest at 45 degrees. That’s true without air. Drag the sliders to see what air resistance changes.</p>

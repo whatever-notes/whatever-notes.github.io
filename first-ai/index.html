@@ -15,7 +15,7 @@
   * { box-sizing:border-box; }
   body { margin:0; background:var(--page); color:var(--ink); font:17px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; }
   main { max-width:760px; margin:0 auto; padding:40px 18px 64px; }
-  .top { display:flex; justify-content:space-between; align-items:flex-start; } .lang { color:var(--soft); text-underline-offset:4px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; } .lang { color:var(--soft); display:flex; gap:8px; line-height:1.75; } .lang a { color:inherit; padding:0 4px; margin:0 -4px; text-underline-offset:4px; } .lang b { font-weight:900; }
   .home { display:inline-block; margin-bottom:28px; padding:2px 12px; background:var(--field); color:#1b2a6b; font-weight:900; text-decoration:none; }
   h1 { font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.3; font-weight:900; margin:0 0 6px; }
   h2 { font-size:1.4rem; line-height:1.4; font-weight:900; margin:52px 0 10px; }
@@ -51,7 +51,7 @@
 </head>
 <body>
 <main>
-  <div class="top"><a class="home" href="../">什麼都記</a><a class="lang" data-lang="en" lang="en" href="../en/first-ai/">English</a></div>
+  <div class="top"><a class="home" href="../">什麼都記</a><nav class="lang" aria-label="語言"><a data-lang="en" lang="en" href="../en/first-ai/" aria-label="English">En</a><span aria-hidden="true">/</span><b aria-current="true">中</b></nav></div>
   <h1>第一次用 AI 該怎麼選？</h1>
   <p class="meta">ChatGPT、Claude、Gemini、Muse 有什麼不同。價格與功能查證於 <time datetime="2026-12-25">2026 年 12 月 25 日</time>，之後可能會變。<span class="views" data-views="/first-ai" hidden></span></p>
 

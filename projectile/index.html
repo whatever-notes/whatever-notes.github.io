@@ -17,7 +17,7 @@
   body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.8 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
   main { max-width:760px; margin:0 auto; padding:40px 16px 64px; }
   [hidden] { display:none !important; } .views { margin:-8px 0 16px; color:var(--soft); font-size:.95rem; }
-  .top { display:flex; justify-content:space-between; align-items:flex-start; } .lang { color:var(--soft); text-underline-offset:4px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; } .lang { color:var(--soft); display:flex; gap:8px; line-height:1.75; } .lang a { color:inherit; padding:0 4px; margin:0 -4px; text-underline-offset:4px; } .lang b { font-weight:900; }
   .home { display:inline-block; margin-bottom:28px; padding:2px 12px; background:#ffcf33; color:#1b2a6b; font-weight:900; text-decoration:none; }
   h1 { font-size:1.8rem; line-height:1.35; margin:0 0 16px; }
   h2 { font-size:1.2rem; margin:36px 0 8px; }
@@ -41,7 +41,7 @@
 </head>
 <body>
 <main>
-  <div class="top"><a class="home" href="../">什麼都記</a><a class="lang" data-lang="en" lang="en" href="../en/projectile/">English</a></div>
+  <div class="top"><a class="home" href="../">什麼都記</a><nav class="lang" aria-label="語言"><a data-lang="en" lang="en" href="../en/projectile/" aria-label="English">En</a><span aria-hidden="true">/</span><b aria-current="true">中</b></nav></div>
   <h1>丟得最遠的角度，真的是 45 度嗎？</h1>
   <p class="views" data-views="/projectile" hidden></p>
   <p>課本說，從地面丟出一顆球，45 度會飛得最遠。但這是沒有空氣的情況。拉動下面的滑桿，看看空氣阻力會改變什麼。</p>
