@@ -60,21 +60,22 @@
 <main>
   <div class="topics" role="group" aria-label="依主題篩選">
     <button data-pick="all" aria-pressed="true">全部</button>
-    <button data-pick="bot" aria-pressed="false">機器人與無人機</button>
     <button data-pick="ai" aria-pressed="false">AI</button>
+    <button data-pick="robot" aria-pressed="false">機器人</button>
+    <button data-pick="drone" aria-pressed="false">無人機</button>
     <button data-pick="trip" aria-pressed="false">旅遊</button>
   </div>
   <h2>寫好的</h2>
   <ul>
-    <li data-topic="bot"><a class="row" href="projectile/"><canvas data-sim="ball"></canvas>
+    <li data-topic="drone"><a class="row" href="projectile/"><canvas data-sim="ball"></canvas>
       <div><h3>丟得最遠的角度，真的是 45 度嗎？</h3><p>加上空氣阻力，答案就變了。</p></div><time datetime="2026-12-25">2026/12/25</time></a></li>
   </ul>
   <p class="none" hidden>這個主題還沒有文章。</p>
   <h2>還在做的</h2>
   <ul>
-    <li data-topic="bot"><div class="row draft"><canvas data-sim="hover"></canvas><div><h3>無人機為什麼能停在空中不動？</h3><p>自己調 PID，看它穩住或失控。</p></div></div></li>
-    <li data-topic="bot"><div class="row draft"><canvas data-sim="arm"></canvas><div><h3>機械手臂怎麼知道要彎幾度？</h3><p>拖動目標，手臂會自己跟上。</p></div></div></li>
     <li data-topic="ai"><div class="row draft"><canvas data-sim="maze"></canvas><div><h3>AI 怎麼自己學會走迷宮？</h3><p>從亂走開始，慢慢找到出口。</p></div></div></li>
+    <li data-topic="robot"><div class="row draft"><canvas data-sim="arm"></canvas><div><h3>機械手臂怎麼知道要彎幾度？</h3><p>拖動目標，手臂會自己跟上。</p></div></div></li>
+    <li data-topic="drone"><div class="row draft"><canvas data-sim="hover"></canvas><div><h3>無人機為什麼能停在空中不動？</h3><p>自己調 PID，看它穩住或失控。</p></div></div></li>
     <li data-topic="trip"><div class="row draft"><canvas data-sim="route"></canvas><div><h3>一天排幾個景點才不會太累？</h3><p>換個順序，走的路可能差很多。</p></div></div></li>
   </ul>
   <p class="none" hidden>這個主題還沒有文章。</p>
