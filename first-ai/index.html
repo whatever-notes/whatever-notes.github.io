@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一次用 AI 該怎麼選？ | 什麼都記</title>
+<meta name="description" content="ChatGPT、Claude、Gemini、Muse 有什麼不同，新手先用哪一個。">
+<style>
+  :root { --page:#f3f5fc; --ink:#1b2a6b; --soft:#535f95; --line:#c3cae6; --card:#fff; --field:#ffcf33; --red:#d9331f; }
+  @media (prefers-color-scheme: dark) { :root { --page:#121a42; --ink:#edf0ff; --soft:#aeb8e6; --line:#36427e; --card:#1a2455; --red:#ff7a5c; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:17px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 18px 64px; }
+  .home { display:inline-block; margin-bottom:28px; padding:2px 12px; background:var(--field); color:#1b2a6b; font-weight:900; text-decoration:none; }
+  h1 { font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.3; font-weight:900; margin:0 0 6px; }
+  h2 { font-size:1.4rem; line-height:1.4; font-weight:900; margin:52px 0 10px; }
+  h3 { font-size:1.15rem; font-weight:700; margin:26px 0 2px; }
+  p { margin:0 0 14px; } a { color:inherit; text-underline-offset:4px; }
+  .meta, .small { color:var(--soft); font-size:.95rem; }
+  .meta { margin-bottom:26px; }
+  .pick { margin:22px 0; padding:22px 20px; background:var(--field); color:#1b2a6b; border-radius:4px; }
+  .pick h2 { margin:0 0 4px; } .pick fieldset { border:0; margin:0; padding:0; } .pick legend { padding:0; margin-bottom:12px; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .opts label { display:flex; gap:10px; align-items:center; padding:9px 12px; border:2px solid #1b2a6b; border-radius:4px; line-height:1.45; cursor:pointer; }
+  .opts label:has(:checked) { background:#1b2a6b; color:#fff; }
+  .opts label:has(:focus-visible) { outline:3px solid #d9331f; outline-offset:2px; }
+  .opts input { accent-color:#ffcf33; width:18px; height:18px; flex:none; margin:0; }
+  .age { display:flex; gap:10px; align-items:center; margin:14px 0 0; } .age input { width:18px; height:18px; accent-color:#1b2a6b; }
+  #out { margin-top:18px; padding-top:16px; border-top:2px solid #1b2a6b; } #out p { margin:0 0 8px; } #out p:last-child { margin:0; }
+  #out strong { font-size:1.35rem; font-weight:900; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:.95rem; line-height:1.6; }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--line); }
+  thead th { border:0; color:var(--soft); font-weight:400; } tbody th { white-space:nowrap; }
+  ul, ol { padding-left:1.4em; margin:0 0 14px; } li { margin:4px 0; }
+  .ask { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:start; padding:12px 14px; margin:8px 0; background:var(--card); border:1px solid var(--line); border-radius:4px; }
+  .ask button { font:inherit; font-size:.9rem; padding:2px 12px; border:1px solid var(--soft); border-radius:4px; background:none; color:inherit; cursor:pointer; white-space:nowrap; }
+  :focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+  .note { margin-top:52px; padding-top:18px; border-top:1px solid var(--line); }
+  @media (max-width:600px) {
+    .opts { grid-template-columns:1fr; }
+    thead { position:absolute; clip-path:inset(50%); } tr, tbody th, td { display:block; } tr { border-top:1px solid var(--line); padding:12px 0; }
+    tbody th, td { border:0; padding:0; } tbody th { font-size:1.1rem; } td::before { content:attr(data-l) "："; color:var(--soft); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <a class="home" href="../">什麼都記</a>
+  <h1>第一次用 AI 該怎麼選？</h1>
+  <p class="meta">ChatGPT、Claude、Gemini、Muse 有什麼不同。價格與功能查證於 <time datetime="2026-12-25">2026 年 12 月 25 日</time>，之後可能會變。</p>
+
+  <p>四個都能免費開始，也都能用中文。所以第一次選，不用想太久：先看你最想拿它做什麼，免費用一個星期，不順手再換。</p>
+  <p>最大的差別是：<b>ChatGPT、Claude、Gemini 主要是陪你問答和做東西，Muse 主要是替你跑腿。</b></p>
+
+  <section class="pick" aria-labelledby="q">
+    <h2 id="q">先點點看，你適合哪一個</h2>
+    <fieldset><legend>你最想先拿 AI 做什麼？可以選好幾個。</legend>
+      <div class="opts" id="opts"></div>
+      <label class="age"><input type="checkbox" id="minor">我未滿 18 歲</label>
+    </fieldset>
+    <div id="out" aria-live="polite"></div>
+  </section>
+  <p class="small">算法很簡單：每個用途，明顯適合的加 2 分，也能做的加 1 分，加起來最高的排前面。加分是依下面整理的特色主觀給的，不是實測成績。</p>
+
+  <h2>四個放在一起看</h2>
+  <table>
+    <thead><tr><th>名稱</th><th>一句話</th><th>免費版要注意</th><th>入門付費（每月）</th></tr></thead>
+    <tbody>
+      <tr><th>ChatGPT</th><td data-l="一句話">什麼都能做一點的通用選擇</td><td data-l="免費版要注意">文字聊天不限次數，傳檔案、做圖、語音有限額，可能有廣告</td><td data-l="入門付費（每月）">Go 270 元，Plus 690 元</td></tr>
+      <tr><th>Claude</th><td data-l="一句話">適合寫作、讀長文件、寫程式</td><td data-l="免費版要注意">每 5 小時和每週都有用量上限，不能生成照片或插畫類圖片</td><td data-l="入門付費（每月）">Pro 630 元</td></tr>
+      <tr><th>Gemini</th><td data-l="一句話">和 Google 服務最合</td><td data-l="免費版要注意">可以做圖和深度研究，用量有上限</td><td data-l="入門付費（每月）">AI Plus 165 元，AI Pro 650 元</td></tr>
+      <tr><th>Muse</th><td data-l="一句話">會在背景替你辦事的代理</td><td data-l="免費版要注意">每週有用量上限，官方沒公布數字</td><td data-l="入門付費（每月）">網頁版 530 元，App 內 650 元</td></tr>
+    </tbody>
+  </table>
+  <p class="small">台幣價格來自台灣網站的整理，同一方案在網頁和 App 內的價格可能不同，付款前以結帳頁為準。</p>
+
+  <h2>它們各自適合誰</h2>
+  <h3>ChatGPT：不知道選哪個，就從它開始</h3>
+  <p>一般文字聊天沒有次數限制，新手可以放心多問。聊天、查資料、做圖、語音都有，網路上的中文教學也多。</p>
+  <h3>Claude：文字工作比較多的人</h3>
+  <p>適合改文章、整理長文件、寫程式，也能直接做出網頁、圖表和簡報。但它不像 ChatGPT、Gemini 那樣能生成圖片，免費用量也比較容易碰到上限。</p>
+  <h3>Gemini：每天都在用 Google 的人</h3>
+  <p>有 Google 帳號就能用。免費版包含做圖和深度研究，付費方案還會加大雲端空間，如果你本來就要買空間，可以一起算。</p>
+  <h3>Muse：想叫 AI 去辦事的人</h3>
+  <p>Muse 是 Meta 做的，2026 年 12 月 10 日才在台灣開放。你交代「幫我比價」、「查這週六的訂位」，關掉 App 它也會繼續做。台灣目前還不能讓它代打電話或代為付款。</p>
+  <p>要讓它辦事，就得給它比較多權限，所以我不建議當第一個 AI。先用前三個熟悉怎麼交代事情，再試它比較安心。</p>
+
+  <h2>用同一個問題，試兩個</h2>
+  <p>看再多比較，不如自己試。挑兩個，貼上一樣的問題，看哪個回答你比較看得懂、比較想繼續問。</p>
+  <div class="ask"><span>我完全沒學過投資，請用買菜當例子，解釋什麼是通貨膨脹，200 字以內。</span><button>複製</button></div>
+  <div class="ask"><span>幫我寫一則訊息給房東，說冷氣壞了三天，語氣客氣但希望這週修好。</span><button>複製</button></div>
+  <div class="ask"><span>我想兩天一夜去台南，不開車、不想太趕。先問我三個問題，再幫我排行程。</span><button>複製</button></div>
+
+  <h2>開始前，先記住三件事</h2>
+  <ol>
+    <li><b>它會講錯，而且講得很有自信。</b>日期、價格、法規、健康和錢的事，要再查一次。</li>
+    <li><b>不要貼密碼、身分證字號、信用卡號，</b>也不要貼公司機密或別人的個資。</li>
+    <li><b>先檢查訓練設定。</b>個人帳號的對話可能被拿去改善模型，四家都能在設定裡關掉。名稱大多是「協助改善模型」，通常放在「資料控制」、「隱私」或「記錄」裡。</li>
+  </ol>
+
+  <h2>要付費嗎？</h2>
+  <p>先不用。免費用一兩個星期，常常碰到上限，而且真的有幫你省下時間，再付一個月試試。一開始只付一家就好。</p>
+
+  <h2>我的建議</h2>
+  <ul>
+    <li>沒有特別想法：<b>ChatGPT</b></li>
+    <li>寫東西、讀文件、寫程式：<b>Claude</b></li>
+    <li>生活和工作都在 Google 上：<b>Gemini</b></li>
+    <li>已經會用 AI，想把雜事交出去：<b>Muse</b></li>
+  </ul>
+  <p>選錯也沒關係，問問題的方法學會了，換到哪一家都用得上。</p>
+
+  <section class="note small">
+    <p><b>說明：</b>這篇由 Claude 協助查資料和起草，而 Claude 也是被比較的對象之一，請把這點一起考慮進去。</p>
+    <p><b>資料來源：</b>
+      <a href="https://chatgpt.com/pricing">ChatGPT 方案</a>、<a href="https://claude.com/pricing">Claude 方案</a>、<a href="https://gemini.google/subscriptions/">Gemini 方案</a>、<a href="https://www.tiandiren.tw/insights/meta-muse-taiwan-guide">Muse 台灣使用指南</a>、<a href="https://lvupbar.com/compare/ai-subscriptions">台灣訂閱價格比較</a>、<a href="https://gretatsai.com/ai-data-training-opt-out/">關閉模型訓練設定教學</a></p>
+  </section>
+</main>
+<script>
+// 每個用途給各家的分數：2 = 明顯適合，1 = 也能做
+const uses = [
+  ['隨口問問題、聊天', { ChatGPT: 2, Gemini: 1, Claude: 1 }, { ChatGPT: '文字聊天不限次數' }],
+  ['寫文章、讀長文件', { Claude: 2, ChatGPT: 1, Gemini: 1 }, { Claude: '擅長長文和改稿' }],
+  ['做圖片', { ChatGPT: 2, Gemini: 2 }, { ChatGPT: '免費版就能做圖', Gemini: '免費版就能做圖' }],
+  ['搭配 Gmail、Google 文件', { Gemini: 2 }, { Gemini: '和 Google 服務最合' }],
+  ['寫小程式、做網頁', { Claude: 2, ChatGPT: 2, Gemini: 1 }, { Claude: '適合寫程式', ChatGPT: '適合寫程式' }],
+  ['替我跑腿：比價、查訂位', { Muse: 2 }, { Muse: '關掉 App 也會繼續辦事，但建議先熟悉其他 AI 再用' }]
+];
+const opts = document.getElementById('opts'), out = document.getElementById('out'), minor = document.getElementById('minor');
+uses.forEach((u, i) => { const l = document.createElement('label'); l.innerHTML = `<input type="checkbox" value="${i}">${u[0]}`; opts.append(l); });
+function show() {
+  const on = [...opts.querySelectorAll(':checked')].map(x => uses[x.value]);
+  const names = minor.checked ? ['ChatGPT', 'Gemini'] : ['ChatGPT', 'Claude', 'Gemini', 'Muse'];
+  const age = minor.checked ? '<p>Claude 和 Muse 限 18 歲以上，所以先排除。其他服務也請和家長一起確認年齡規定。</p>' : '';
+  if (!on.length) { out.innerHTML = '<p>選一個用途，這裡就會出現建議。</p>' + age; return; }
+  const rank = names.map(n => [n, on.reduce((s, u) => s + (u[1][n] || 0), 0), [...new Set(on.map(u => u[2][n]).filter(Boolean))]]).sort((a, b) => b[1] - a[1]);
+  const top = rank[0][1];
+  if (!top) { out.innerHTML = '<p>這個用途，剩下的選項都不太適合。可以多選一個用途看看。</p>' + age; return; }
+  const best = rank.filter(r => r[1] === top), next = rank.find(r => r[1] < top && r[1] > 0);
+  out.innerHTML = `<p>先試 <strong>${best.map(r => r[0]).join(' 或 ')}</strong></p>` +
+    best.filter(r => r[2].length).map(r => `<p>${r[0]}：${r[2].join('，')}。</p>`).join('') +
+    (next ? `<p>不順手的話，再試 ${rank.filter(r => r[1] === next[1]).map(r => r[0]).join(' 或 ')}。</p>` : '') + age;
+}
+opts.addEventListener('change', show); minor.addEventListener('change', show); show();
+document.querySelectorAll('.ask button').forEach(b => b.addEventListener('click', async () => {
+  const s = b.previousElementSibling;
+  try { await navigator.clipboard.writeText(s.textContent); b.textContent = '已複製'; }
+  catch { getSelection().selectAllChildren(s); b.textContent = '已選取'; }
+  setTimeout(() => b.textContent = '複製', 1600);
+}));
+</script>
+</body>
+</html>

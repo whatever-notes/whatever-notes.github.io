@@ -67,6 +67,8 @@
   </div>
   <h2>寫好的</h2>
   <ul>
+    <li data-topic="ai"><a class="row" href="first-ai/"><canvas data-sim="choose"></canvas>
+      <div><h3>第一次用 AI 該怎麼選？</h3><p>ChatGPT、Claude、Gemini、Muse 有什麼不同。</p></div><time datetime="2026-12-25">2026/12/25</time></a></li>
     <li data-topic="drone"><a class="row" href="projectile/"><canvas data-sim="ball"></canvas>
       <div><h3>丟得最遠的角度，真的是 45 度嗎？</h3><p>加上空氣阻力，答案就變了。</p></div><time datetime="2026-12-25">2026/12/25</time></a></li>
   </ul>
@@ -140,6 +142,9 @@ shoot(.5, 27, true); shoot(.95, 25, true); shoot(.72, 39, true);
 
 // 每篇文章的小圖：滑鼠移上去就會動
 const sims = {
+  choose(g, w, h, t) { const r = Math.min(w / 12, h / 6), at = i => w * (.17 + .22 * i), i = Math.floor(t * 1.3) % 4;
+    for (let k = 0; k < 4; k++) dot(g, at(k), h / 2, r, k === i ? RED : INK);
+    g.lineWidth = 3; g.strokeStyle = RED; g.beginPath(); g.arc(at(i), h / 2, r + 6, 0, TAU); g.stroke(); },
   ball(g, w, h, t) { const p = flight(.75, 38), k = Math.floor((t * .35 % 1) * (p.length - 1)) || p.length - 1, s = w / 112, b = h - 14;
     g.beginPath(); p.forEach(q => g.lineTo(q[0] * s, b - q[1] * s)); g.stroke(); g.fillRect(0, b, w, 2); dot(g, p[k][0] * s, b - p[k][1] * s, 5, RED); },
   hover(g, w, h, t) { const k = Math.min(w, h) / 112, m = h * .45, y = t ? m + h * .3 * Math.exp(-(t % 5) * .9) * Math.cos((t % 5) * 5) : m;
