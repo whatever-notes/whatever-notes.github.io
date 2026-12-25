@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is 45 degrees really the best angle to throw? | Whatever Notes</title>
+<link rel="canonical" href="https://whatever-notes.github.io/en/projectile/">
+<link rel="alternate" hreflang="zh-Hant" href="https://whatever-notes.github.io/projectile/">
+<link rel="alternate" hreflang="en" href="https://whatever-notes.github.io/en/projectile/">
+<script src="../../lang.js"></script>
+<style>
+  :root { --bg:#f3f5fc; --ink:#1b2a6b; --soft:#535f95; --line:#c3cae6; --air:#d9331f; --vac:#535f95; --card:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121a42; --ink:#edf0ff; --soft:#aeb8e6; --line:#36427e; --air:#ff7a5c; --vac:#aeb8e6; --card:#1a2455; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.8 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 16px 64px; }
+  [hidden] { display:none !important; } .views { margin:-8px 0 16px; color:var(--soft); font-size:.95rem; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; } .lang { color:var(--soft); text-underline-offset:4px; }
+  .home { display:inline-block; margin-bottom:28px; padding:2px 12px; background:#ffcf33; color:#1b2a6b; font-weight:900; text-decoration:none; }
+  h1 { font-size:1.8rem; line-height:1.35; margin:0 0 16px; }
+  h2 { font-size:1.2rem; margin:36px 0 8px; }
+  .sim { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin:24px 0; }
+  canvas { display:block; width:100%; height:320px; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 20px; font-size:.9rem; color:var(--soft); }
+  .legend i { display:inline-block; width:22px; margin-right:6px; vertical-align:middle; border-top:3px solid var(--air); }
+  .legend .v i { border-top:2px dashed var(--vac); }
+  label { display:grid; grid-template-columns:6em 1fr 6em; gap:12px; align-items:center; margin:10px 0; font-size:.95rem; }
+  label output { text-align:right; font-variant-numeric:tabular-nums; }
+  input[type=range] { width:100%; accent-color:var(--air); }
+  .row { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  button { font:inherit; font-size:.95rem; padding:6px 16px; border-radius:6px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+  button:focus-visible, input:focus-visible { outline:2px solid var(--air); outline-offset:2px; }
+  table { width:100%; border-collapse:collapse; margin-top:16px; font-size:.95rem; font-variant-numeric:tabular-nums; }
+  th,td { padding:6px 4px; border-top:1px solid var(--line); text-align:right; font-weight:400; } td { white-space:nowrap; }
+  th:first-child { text-align:left; }
+  thead th { color:var(--soft); border-top:0; }
+  #msg { margin:12px 0 0; font-size:.95rem; min-height:1.8em; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="home" href="../">Whatever Notes</a><a class="lang" data-lang="zh" lang="zh-Hant" href="../../projectile/">中文</a></div>
+  <h1>Is 45 degrees really the best angle to throw?</h1>
+  <p class="views" data-views="/projectile" hidden></p>
+  <p>Textbooks say a ball thrown from the ground goes farthest at 45 degrees. That’s true without air. Drag the sliders to see what air resistance changes.</p>
+
+  <section class="sim" aria-label="Projectile motion simulation">
+    <div class="legend"><span><i></i>With air resistance</span><span class="v"><i></i>No air resistance</span></div>
+    <canvas id="c" role="img" aria-label="Two flight paths compared. The table below lists the values."></canvas>
+    <label>Angle <input id="angle" type="range" min="5" max="85" step="1" value="45"><output id="angleO"></output></label>
+    <label>Speed <input id="speed" type="range" min="10" max="60" step="1" value="40"><output id="speedO"></output></label>
+    <label>Air drag <input id="drag" type="range" min="0" max="0.03" step="0.001" value="0.006"><output id="dragO"></output></label>
+    <div class="row">
+      <button id="play">Throw</button>
+      <button id="best">Find the best angle</button>
+    </div>
+    <p id="msg" aria-live="polite"></p>
+    <table>
+      <thead><tr><th></th><th>Distance</th><th>Peak</th><th>Air time</th></tr></thead>
+      <tbody>
+        <tr><th>With air resistance</th><td id="r1"></td><td id="h1"></td><td id="t1"></td></tr>
+        <tr><th>No air resistance</th><td id="r0"></td><td id="h0"></td><td id="t0"></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <h2>What’s going on</h2>
+  <p>The faster the ball, the harder the air pushes back. A high throw stays up longer, so it’s slowed for longer. With drag, the best angle ends up a little below 45 degrees.</p>
+  <h2>How it’s calculated</h2>
+  <p>The code splits the flight into steps of 0.005 seconds and updates speed and position at each one. Drag slows the ball by the drag value times the speed squared, opposite to its motion. The default of 0.006 is roughly a baseball. Wind, spin and release height are left out.</p>
+</main>
+
+<script>
+const G = 9.81, DT = 0.005;
+const $ = id => document.getElementById(id);
+const canvas = $('c'), ctx = canvas.getContext('2d');
+let air, vac, frame = 0;
+
+// 計算一次飛行；k 是阻力係數（1/公尺）
+function fly(deg, speed, k) {
+  const a = deg * Math.PI / 180;
+  let x = 0, y = 0, vx = speed * Math.cos(a), vy = speed * Math.sin(a), t = 0, top = 0;
+  const pts = [[0, 0]];
+  while (true) {
+    // 中點法：先估半步的速度，再走完整步
+    const v = Math.hypot(vx, vy);
+    const mx = vx - k * v * vx * DT / 2, my = vy - (G + k * v * vy) * DT / 2;
+    const m = Math.hypot(mx, my);
+    const nx = x + mx * DT, ny = y + my * DT;
+    if (ny < 0) { // 內插出剛好落地的位置
+      const f = y / (y - ny);
+      x += (nx - x) * f; t += DT * f;
+      pts.push([x, 0]);
+      return { pts, range: x, top, time: t };
+    }
+    vx -= k * m * mx * DT; vy -= (G + k * m * my) * DT;
+    x = nx; y = ny; t += DT; top = Math.max(top, y);
+    pts.push([x, y]);
+  }
+}
+
+const read = () => [+$('angle').value, +$('speed').value, +$('drag').value];
+
+function draw(time = Infinity) {
+  const w = canvas.clientWidth, h = canvas.clientHeight, d = window.devicePixelRatio || 1;
+  canvas.width = w * d; canvas.height = h * d;
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  const css = getComputedStyle(document.documentElement), col = n => css.getPropertyValue(n).trim();
+  const L = 8, R = 20, T = 16, B = 28;
+  const s = Math.min((w - L - R) / Math.max(vac.range, 1), (h - T - B) / Math.max(vac.top, 1));
+  const X = x => L + x * s, Y = y => h - B - y * s;
+
+  ctx.strokeStyle = col('--line'); ctx.fillStyle = col('--soft');
+  ctx.lineWidth = 1; ctx.font = '12px system-ui, sans-serif'; ctx.textAlign = 'center';
+  ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(w - R, Y(0)); ctx.stroke();
+  const span = (w - L - R) / s;
+  const step = [1, 2, 5, 10, 20, 50, 100, 200].find(n => span / n <= 7) || 500;
+  for (let x = step; x <= span; x += step) {
+    ctx.beginPath(); ctx.moveTo(X(x), Y(0)); ctx.lineTo(X(x), Y(0) + 5); ctx.stroke();
+    ctx.fillText(x + ' m', X(x), Y(0) + 19);
+  }
+
+  const path = (run, color, dash, width) => {
+    const n = Math.min(run.pts.length, Math.floor(time / DT) + 1);
+    ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) ctx.lineTo(X(run.pts[i][0]), Y(run.pts[i][1]));
+    ctx.stroke(); ctx.setLineDash([]);
+    const p = run.pts[n - 1];
+    ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 5, 0, 7); ctx.fill();
+  };
+  path(vac, col('--vac'), [6, 5], 2);
+  path(air, col('--air'), [], 3);
+}
+
+function update() {
+  cancelAnimationFrame(frame);
+  const [a, v, k] = read();
+  air = fly(a, v, k); vac = fly(a, v, 0);
+  $('angleO').textContent = a + '°';
+  $('speedO').textContent = v + ' m/s';
+  $('dragO').textContent = k.toFixed(3);
+  [[air, 1], [vac, 0]].forEach(([r, i]) => {
+    $('r' + i).textContent = r.range.toFixed(1) + ' m';
+    $('h' + i).textContent = r.top.toFixed(1) + ' m';
+    $('t' + i).textContent = r.time.toFixed(2) + ' s';
+  });
+  draw();
+}
+
+function play() {
+  cancelAnimationFrame(frame);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return draw();
+  const start = performance.now();
+  const tick = now => {
+    const t = Math.max(0, now - start) / 1000;
+    draw(t);
+    if (t < vac.time) frame = requestAnimationFrame(tick);
+  };
+  frame = requestAnimationFrame(tick);
+}
+
+['angle', 'speed', 'drag'].forEach(id => $(id).addEventListener('input', () => { $('msg').textContent = ''; update(); }));
+$('play').addEventListener('click', play);
+$('best').addEventListener('click', () => {
+  const [, v, k] = read();
+  let best = 5, far = 0;
+  for (let a = 5; a <= 85; a++) { const r = fly(a, v, k).range; if (r > far) { far = r; best = a; } }
+  $('angle').value = best;
+  update();
+  $('msg').textContent = `At this speed and drag, ${best} degrees goes farthest: ${far.toFixed(1)} meters.`;
+  play();
+});
+addEventListener('resize', () => draw());
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => draw());
+update();
+</script>
+<script src="../../views.js"></script>
+</body>
+</html>

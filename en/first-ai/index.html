@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which AI should you try first? | Whatever Notes</title>
+<link rel="canonical" href="https://whatever-notes.github.io/en/first-ai/">
+<link rel="alternate" hreflang="zh-Hant" href="https://whatever-notes.github.io/first-ai/">
+<link rel="alternate" hreflang="en" href="https://whatever-notes.github.io/en/first-ai/">
+<script src="../../lang.js"></script>
+<meta name="description" content="How ChatGPT, Claude, Gemini and Muse differ, and which one a beginner should try first.">
+<style>
+  :root { --page:#f3f5fc; --ink:#1b2a6b; --soft:#535f95; --line:#c3cae6; --card:#fff; --field:#ffcf33; --red:#d9331f; }
+  @media (prefers-color-scheme: dark) { :root { --page:#121a42; --ink:#edf0ff; --soft:#aeb8e6; --line:#36427e; --card:#1a2455; --red:#ff7a5c; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:17px/1.85 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 18px 64px; }
+  .top { display:flex; justify-content:space-between; align-items:flex-start; } .lang { color:var(--soft); text-underline-offset:4px; }
+  .home { display:inline-block; margin-bottom:28px; padding:2px 12px; background:var(--field); color:#1b2a6b; font-weight:900; text-decoration:none; }
+  h1 { font-size:clamp(1.8rem,6vw,2.6rem); line-height:1.3; font-weight:900; margin:0 0 6px; }
+  h2 { font-size:1.4rem; line-height:1.4; font-weight:900; margin:52px 0 10px; }
+  h3 { font-size:1.15rem; font-weight:700; margin:26px 0 2px; }
+  p { margin:0 0 14px; } a { color:inherit; text-underline-offset:4px; }
+  .meta, .small { color:var(--soft); font-size:.95rem; }
+  .meta { margin-bottom:26px; }
+  [hidden] { display:none !important; } .views { display:block; }
+  .pick { margin:22px 0; padding:22px 20px; background:var(--field); color:#1b2a6b; border-radius:4px; }
+  .pick h2 { margin:0 0 4px; } .pick fieldset { border:0; margin:0; padding:0; } .pick legend { padding:0; margin-bottom:12px; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .opts label { display:flex; gap:10px; align-items:center; padding:9px 12px; border:2px solid #1b2a6b; border-radius:4px; line-height:1.45; cursor:pointer; }
+  .opts label:has(:checked) { background:#1b2a6b; color:#fff; }
+  .opts label:has(:focus-visible) { outline:3px solid #d9331f; outline-offset:2px; }
+  .opts input { accent-color:#ffcf33; width:18px; height:18px; flex:none; margin:0; }
+  .age { display:flex; gap:10px; align-items:center; margin:14px 0 0; } .age input { width:18px; height:18px; accent-color:#1b2a6b; }
+  #out { margin-top:18px; padding-top:16px; border-top:2px solid #1b2a6b; } #out p { margin:0 0 8px; } #out p:last-child { margin:0; }
+  #out strong { font-size:1.35rem; font-weight:900; }
+  table { width:100%; border-collapse:collapse; margin:14px 0 8px; font-size:.95rem; line-height:1.6; }
+  th, td { text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-top:1px solid var(--line); }
+  thead th { border:0; color:var(--soft); font-weight:400; } tbody th { white-space:nowrap; }
+  ul, ol { padding-left:1.4em; margin:0 0 14px; } li { margin:4px 0; }
+  .ask { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:start; padding:12px 14px; margin:8px 0; background:var(--card); border:1px solid var(--line); border-radius:4px; }
+  .ask button { font:inherit; font-size:.9rem; padding:2px 12px; border:1px solid var(--soft); border-radius:4px; background:none; color:inherit; cursor:pointer; white-space:nowrap; }
+  :focus-visible { outline:3px solid var(--red); outline-offset:3px; }
+  .note { margin-top:52px; padding-top:18px; border-top:1px solid var(--line); }
+  @media (max-width:600px) {
+    .opts { grid-template-columns:1fr; }
+    thead { position:absolute; clip-path:inset(50%); } tr, tbody th, td { display:block; } tr { border-top:1px solid var(--line); padding:12px 0; }
+    tbody th, td { border:0; padding:0; } tbody th { font-size:1.1rem; } td::before { content:attr(data-l) ": "; color:var(--soft); }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="home" href="../">Whatever Notes</a><a class="lang" data-lang="zh" lang="zh-Hant" href="../../first-ai/">中文</a></div>
+  <h1>Which AI should you try first?</h1>
+  <p class="meta">How ChatGPT, Claude, Gemini and Muse differ. Prices and features checked on <time datetime="2026-12-25">December 25, 2026</time>, and they may change.<span class="views" data-views="/first-ai" hidden></span></p>
+
+  <p>All four are free to start, so don’t agonize over it. Think about what you most want to do, use one for free for a week, and switch if it doesn’t suit you.</p>
+  <p>The biggest difference: <b>ChatGPT, Claude and Gemini mainly answer questions and make things with you. Muse mainly runs errands for you.</b></p>
+
+  <section class="pick" aria-labelledby="q">
+    <h2 id="q">Find your match</h2>
+    <fieldset><legend>What do you want to use AI for first? Pick as many as you like.</legend>
+      <div class="opts" id="opts"></div>
+      <label class="age"><input type="checkbox" id="minor">I’m under 18</label>
+    </fieldset>
+    <div id="out" aria-live="polite"></div>
+  </section>
+  <p class="small">The scoring is simple: for each use, a clear fit gets 2 points and a workable one gets 1. The highest total comes first. The points are a judgment call based on the notes below, not test results.</p>
+
+  <h2>Side by side</h2>
+  <table>
+    <thead><tr><th>Name</th><th>In short</th><th>Free version</th><th>If you want more (per month)</th></tr></thead>
+    <tbody>
+      <tr><th>ChatGPT</th><td data-l="In short">A good all-rounder</td><td data-l="Free version">Unlimited text chats. Uploads, images and voice are limited. May show ads</td><td data-l="If you want more, per month">Go $8, Plus $20</td></tr>
+      <tr><th>Claude</th><td data-l="In short">Good for writing, long documents and code</td><td data-l="Free version">Usage limits every 5 hours and every week. Can’t generate photos or illustrations</td><td data-l="If you want more, per month">Pro $20</td></tr>
+      <tr><th>Gemini</th><td data-l="In short">Works best with Google services</td><td data-l="Free version">Includes image generation and Deep Research, with usage limits</td><td data-l="If you want more, per month">AI Plus $4.99, AI Pro $19.99</td></tr>
+      <tr><th>Muse</th><td data-l="In short">An agent that does tasks in the background</td><td data-l="Free version">Weekly limit, exact amount not published</td><td data-l="If you want more, per month">Power $20</td></tr>
+    </tbody>
+  </table>
+  <p class="small">US prices, before tax. Prices vary by country and between web and app, so check the checkout page before you pay.</p>
+
+  <h2>Who each one suits</h2>
+  <h3>ChatGPT: start here if you’re not sure</h3>
+  <p>Text chats have no set limit, so you can ask as much as you like while you learn. It covers chat, research, images and voice, and there are plenty of tutorials online.</p>
+  <h3>Claude: for people who work with text</h3>
+  <p>Good for editing, working through long documents and writing code. It can also build web pages, charts and slides. It can’t generate images the way ChatGPT and Gemini do, and you’re more likely to hit its free limit.</p>
+  <h3>Gemini: for people who live in Google</h3>
+  <p>All you need is a Google account. The free version includes image generation and Deep Research. Paid plans add cloud storage, which helps if you were going to buy storage anyway.</p>
+  <h3>Muse: for handing off errands</h3>
+  <p>Muse is made by Meta. Ask it to compare prices or look for a table on Saturday, and it keeps working after you close the app. It launched in the US in September 2026 and isn’t available in every country. Some features also differ by country.</p>
+  <p>To run errands it needs more access to your accounts, so I wouldn’t make it your first AI. Learn how to give instructions with one of the other three, then try it.</p>
+
+  <h2>Try two with the same question</h2>
+  <p>Trying beats reading comparisons. Pick two, paste in the same question, and see which answer is clearer and makes you want to keep going.</p>
+  <div class="ask"><span>I know nothing about investing. Explain inflation using grocery shopping as the example, in under 150 words.</span><button>Copy</button></div>
+  <div class="ask"><span>Write a message to my landlord. The air conditioner has been broken for three days. Be polite, but ask for it to be fixed this week.</span><button>Copy</button></div>
+  <div class="ask"><span>I want to spend two days in Tainan, Taiwan, without a car and without rushing. Ask me three questions first, then plan the trip.</span><button>Copy</button></div>
+
+  <h2>Three things to know first</h2>
+  <ol>
+    <li><b>It gets things wrong, and sounds sure of itself.</b> Double-check dates, prices, laws, and anything about health or money.</li>
+    <li><b>Don’t paste passwords, ID numbers or card numbers,</b> or company secrets and other people’s personal details.</li>
+    <li><b>Check the training setting.</b> Chats on personal accounts may be used to improve the models. You can turn this off in all four. Look for something like “Help improve our models” under data controls, privacy or activity.</li>
+  </ol>
+
+  <h2>Should you pay?</h2>
+  <p>Not yet. Use the free version for a week or two. If you keep hitting the limit and it really saves you time, pay for one month. Start with just one.</p>
+
+  <h2>My picks</h2>
+  <ul>
+    <li>Not sure: <b>ChatGPT</b></li>
+    <li>Writing, documents, code: <b>Claude</b></li>
+    <li>Life and work on Google: <b>Gemini</b></li>
+    <li>Already comfortable with AI and want to hand off errands: <b>Muse</b></li>
+  </ul>
+  <p>A wrong pick doesn’t matter. Once you know how to ask, it carries over to any of them.</p>
+
+  <section class="note small">
+    <p><b>Note:</b> Claude helped research, draft and translate this article, and Claude is one of the products compared. Please take that into account.</p>
+    <p><b>Sources:</b>
+      <a href="https://chatgpt.com/pricing">ChatGPT plans</a>, <a href="https://thinkai.academy/blog/chatgpt-go-vs-plus">ChatGPT prices</a>, <a href="https://claude.com/pricing">Claude plans</a>, <a href="https://gemini.google/subscriptions/">Gemini plans</a>, <a href="https://toolfolio.com/articles/is-meta-muse-free-what-metas-personal-ai-agent-does-plans-privacy-and-how-it-compares-to-chatgpt-dots-and-claude-duet">Muse plans and availability</a>, <a href="https://gretatsai.com/ai-data-training-opt-out/">Turning off model training</a> (in Chinese)</p>
+  </section>
+</main>
+<script>
+// 每個用途給各家的分數：2 = 明顯適合，1 = 也能做
+const uses = [
+  ['Everyday questions and chat', { ChatGPT: 2, Gemini: 1, Claude: 1 }, { ChatGPT: 'unlimited text chats' }],
+  ['Writing and long documents', { Claude: 2, ChatGPT: 1, Gemini: 1 }, { Claude: 'good with long text and editing' }],
+  ['Making images', { ChatGPT: 2, Gemini: 2 }, { ChatGPT: 'makes images on the free version', Gemini: 'makes images on the free version' }],
+  ['Working with Gmail and Google Docs', { Gemini: 2 }, { Gemini: 'works best with Google services' }],
+  ['Small programs and web pages', { Claude: 2, ChatGPT: 2, Gemini: 1 }, { Claude: 'good for coding', ChatGPT: 'good for coding' }],
+  ['Errands: comparing prices, finding tables', { Muse: 2 }, { Muse: 'keeps working after you close the app, but get used to another AI first' }]
+];
+const opts = document.getElementById('opts'), out = document.getElementById('out'), minor = document.getElementById('minor');
+uses.forEach((u, i) => { const l = document.createElement('label'); l.innerHTML = `<input type="checkbox" value="${i}">${u[0]}`; opts.append(l); });
+function show() {
+  const on = [...opts.querySelectorAll(':checked')].map(x => uses[x.value]);
+  const names = minor.checked ? ['ChatGPT', 'Gemini'] : ['ChatGPT', 'Claude', 'Gemini', 'Muse'];
+  const age = minor.checked ? '<p>Claude and Muse are for ages 18 and over, so they’re left out. Check the age rules for the others with a parent.</p>' : '';
+  if (!on.length) { out.innerHTML = '<p>Pick a use and a suggestion will appear here.</p>' + age; return; }
+  const rank = names.map(n => [n, on.reduce((s, u) => s + (u[1][n] || 0), 0), [...new Set(on.map(u => u[2][n]).filter(Boolean))]]).sort((a, b) => b[1] - a[1]);
+  const top = rank[0][1];
+  if (!top) { out.innerHTML = '<p>None of the remaining options suits that well. Try adding another use.</p>' + age; return; }
+  const best = rank.filter(r => r[1] === top), next = rank.find(r => r[1] < top && r[1] > 0);
+  out.innerHTML = `<p>Try <strong>${best.map(r => r[0]).join(' or ')}</strong> first</p>` +
+    best.filter(r => r[2].length).map(r => `<p>${r[0]}: ${r[2].join(', ')}.</p>`).join('') +
+    (next ? `<p>If it doesn’t suit you, try ${rank.filter(r => r[1] === next[1]).map(r => r[0]).join(' or ')}.</p>` : '') + age;
+}
+opts.addEventListener('change', show); minor.addEventListener('change', show); show();
+document.querySelectorAll('.ask button').forEach(b => b.addEventListener('click', async () => {
+  const s = b.previousElementSibling;
+  try { await navigator.clipboard.writeText(s.textContent); b.textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren(s); b.textContent = 'Selected'; }
+  setTimeout(() => b.textContent = 'Copy', 1600);
+}));
+</script>
+<script src="../../views.js"></script>
+</body>
+</html>
